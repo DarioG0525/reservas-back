@@ -1,0 +1,229 @@
+{
+  "info": {
+    "_postman_id": "casa-cultural-api-987654",
+    "name": "API Reserva Espacios Casa Cultural",
+    "description": "Coleccion completa de endpoints para probar la API REST del Sistema de Reserva de Espacios Creativos en Casa Cultural. Incluye todos los metodos CRUD para Usuarios, Espacios y Reservas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "🏠 API Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": [""]
+        }
+      }
+    },
+    {
+      "name": "👤 Usuarios",
+      "item": [
+        {
+          "name": "Obtener todos los usuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:3000/api/usuarios"
+          }
+        },
+        {
+          "name": "Obtener usuario por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:3000/api/usuarios/1"
+          }
+        },
+        {
+          "name": "Crear nuevo usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Perez\",\n  \"email\": \"juan@ejemplo.com\",\n  \"telefono\": \"3101234567\",\n  \"tipo\": \"miembro\"\n}"
+            },
+            "url": "http://localhost:3000/api/usuarios"
+          }
+        },
+        {
+          "name": "Actualizar usuario",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Perez Actualizado\",\n  \"telefono\": \"3209876543\"\n}"
+            },
+            "url": "http://localhost:3000/api/usuarios/1"
+          }
+        },
+        {
+          "name": "Eliminar usuario",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "http://localhost:3000/api/usuarios/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏢 Espacios",
+      "item": [
+        {
+          "name": "Obtener todos los espacios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:3000/api/espacios"
+          }
+        },
+        {
+          "name": "Obtener espacios disponibles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:3000/api/espacios/disponibles"
+          }
+        },
+        {
+          "name": "Obtener espacio por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:3000/api/espacios/1"
+          }
+        },
+        {
+          "name": "Crear nuevo espacio",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Sala de Danza Principal\",\n  \"tipo\": \"sala_danza\",\n  \"capacidad\": 25,\n  \"descripcion\": \"Sala amplia con espejos y suelo de madera\",\n  \"precio_hora\": 25000,\n  \"disponible\": true\n}"
+            },
+            "url": "http://localhost:3000/api/espacios"
+          }
+        },
+        {
+          "name": "Actualizar espacio",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"capacidad\": 30,\n  \"precio_hora\": 30000\n}"
+            },
+            "url": "http://localhost:3000/api/espacios/1"
+          }
+        },
+        {
+          "name": "Eliminar espacio",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "http://localhost:3000/api/espacios/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "📅 Reservas",
+      "item": [
+        {
+          "name": "Obtener todas las reservas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:3000/api/reservas"
+          }
+        },
+        {
+          "name": "Obtener reserva por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:3000/api/reservas/1"
+          }
+        },
+        {
+          "name": "Crear nueva reserva",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": 1,\n  \"espacioId\": 1,\n  \"fecha_reserva\": \"2026-06-15\",\n  \"hora_inicio\": \"14:00:00\",\n  \"hora_fin\": \"16:00:00\",\n  \"observaciones\": \"Clase de ballet\"\n}"
+            },
+            "url": "http://localhost:3000/api/reservas"
+          }
+        },
+        {
+          "name": "Actualizar reserva",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hora_fin\": \"17:00:00\",\n  \"estado\": \"confirmada\"\n}"
+            },
+            "url": "http://localhost:3000/api/reservas/1"
+          }
+        },
+        {
+          "name": "Eliminar reserva",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "http://localhost:3000/api/reservas/1"
+          }
+        },
+        {
+          "name": "Obtener reservas por usuario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "http://localhost:3000/api/reservas/usuario/1"
+          }
+        }
+      ]
+    }
+  ]
+}
